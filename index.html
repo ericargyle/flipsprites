@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FlipSprites</title>
+    <meta name="description" content="Frame-based sprite animation editor built from the Sprite Maker base." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Pixel art toolkit</p>
+          <h1>FlipSprites</h1>
+          <p class="tagline">Build up to 12 frames, then play them back as an animation.</p>
+        </div>
+        <div class="header-actions">
+          <label class="control">
+            Grid size
+            <select id="gridSize">
+              <option value="8x8">8 × 8</option>
+              <option value="8x16">8 × 16</option>
+              <option value="16x16" selected>16 × 16</option>
+              <option value="32x32">32 × 32</option>
+              <option value="64x64">64 × 64</option>
+            </select>
+          </label>
+          <button class="btn" type="button" id="clearGrid">Clear grid</button>
+          <button class="btn secondary" type="button" id="undoBtn" disabled>Undo</button>
+        </div>
+        <p class="copyright">© 2026 Eric Argyle Consulting</p>
+      </header>
+
+      <section class="workspace">
+        <div class="canvas-panel">
+          <canvas id="spriteCanvas" width="640" height="640" aria-label="Sprite maker grid"></canvas>
+          <p class="canvas-hint">Draw the current frame here, then click a frame thumbnail below to store or return to it.</p>
+        </div>
+
+        <aside class="sidebar">
+          <div class="color-preview">
+            <span>Active color</span>
+            <div id="currentSwatch" class="swatch preview"></div>
+          </div>
+
+          <div class="pen-size-panel">
+            <p>Brush size</p>
+            <div class="pen-size-options" role="group" aria-label="Pen size">
+              <button class="pen-size-btn is-active" type="button" data-size="1">
+                <span class="pen-icon">✏️</span>
+                <span class="pen-size-title">Small</span>
+                <span class="pen-size-note">Pencil</span>
+              </button>
+              <button class="pen-size-btn" type="button" data-size="4">
+                <span class="pen-icon">🖊️</span>
+                <span class="pen-size-title">Medium</span>
+                <span class="pen-size-note">Marker</span>
+              </button>
+              <button class="pen-size-btn" type="button" data-size="9">
+                <span class="pen-icon">🖍️</span>
+                <span class="pen-size-title">Large</span>
+                <span class="pen-size-note">Fat Highlighter</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="palette-section">
+            <div class="palette-heading">
+              <h2 id="paletteTitle">Standard palette</h2>
+              <button id="eraser" class="small-btn" type="button">Eraser</button>
+            </div>
+            <div id="gradientControls" class="gradient-controls" hidden>
+              <p>Gradient palette</p>
+              <div class="gradient-inputs">
+                <label class="gradient-control">
+                  <span>Start</span>
+                  <input type="color" id="gradientStart" value="#ff7f50" />
+                </label>
+                <label class="gradient-control">
+                  <span>End</span>
+                  <input type="color" id="gradientEnd" value="#00c6ff" />
+                </label>
+                <label class="gradient-control">
+                  <span>Swatches</span>
+                  <div class="gradient-slider">
+                    <input type="range" id="gradientSteps" min="4" max="12" value="8" />
+                    <span id="gradientStepsValue">8</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+            <div id="paletteGrid" class="palette-grid" role="toolbar" aria-label="Color palette"></div>
+          </div>
+
+          <div class="console-picker">
+            <p>Console palettes</p>
+            <div class="console-buttons">
+              <button class="palette-btn active" data-palette="standard">Standard</button>
+              <button class="palette-btn" data-palette="gb">Game Boy</button>
+              <button class="palette-btn" data-palette="nes">NES</button>
+              <button class="palette-btn" data-palette="snes">SNES</button>
+              <button class="palette-btn" data-palette="tg16">TG16</button>
+              <button class="palette-btn" data-palette="gradient">Gradient</button>
+            </div>
+          </div>
+
+          <div class="export-card">
+            <label class="control">
+              Export format
+              <select id="exportFormat">
+                <option value="png">PNG</option>
+                <option value="jpeg">JPG</option>
+                <option value="bmp">BMP</option>
+              </select>
+            </label>
+            <button id="exportBtn" class="btn">Download sprite</button>
+            <p class="export-note">Exports ignore the dotted grid so your sprite is ready for engines.</p>
+          </div>
+        </aside>
+
+        <section class="frames-panel">
+          <div class="frames-head">
+            <h2>Frames</h2>
+            <div class="frame-controls">
+              <label><input type="checkbox" id="loopToggle" checked /> Loop</label>
+              <label>
+                Speed
+                <select id="speedSelect">
+                  <option value="slow">Slow</option>
+                  <option value="med" selected>Medium</option>
+                  <option value="fast">Fast</option>
+                </select>
+              </label>
+              <button class="btn secondary" id="saveProject" type="button">Save project</button>
+              <button class="btn secondary" id="loadProject" type="button">Load project</button>
+              <input type="file" id="loadProjectInput" accept=".flipsprites,.json,application/json" hidden />
+            </div>
+          </div>
+          <div id="frameStrip" class="frame-strip"></div>
+          <div id="frameStatus" class="frame-status">Frame 1 of 12</div>
+        </section>
+      </section>
+
+      <footer class="footer-note">
+        <p>FlipSprites lets you build frame by frame, save the whole project, and loop only the frames that actually contain artwork.</p>
+      </footer>
+    </main>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
