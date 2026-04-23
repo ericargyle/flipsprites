@@ -12,6 +12,9 @@ const frameStrip = document.getElementById('frameStrip');
 const frameStatus = document.getElementById('frameStatus');
 const loopToggle = document.getElementById('loopToggle');
 const speedSelect = document.getElementById('speedSelect');
+const saveFrameBtn = document.getElementById('saveFrame');
+const loadFrameBtn = document.getElementById('loadFrame');
+const playSlideshowBtn = document.getElementById('playSlideshow');
 const saveProjectBtn = document.getElementById('saveProject');
 const loadProjectBtn = document.getElementById('loadProject');
 const loadProjectInput = document.getElementById('loadProjectInput');
@@ -106,6 +109,8 @@ const commitFrame = () => {
 };
 
 const frameHasContent = (frame) => frame && frame.grid && frame.grid.some((row) => row.some(Boolean));
+const saveCurrentToFrame = () => { commitFrame(); renderFrames(); updateFrameStatus(); };
+const loadSelectedFrame = () => { if (frames[activeFrame]) applyFrame(activeFrame); };
 
 const updateCurrentSwatch = () => {
   if (isErasing) {
@@ -509,6 +514,9 @@ const loadProject = async (file) => {
   }
 };
 
+saveFrameBtn.addEventListener('click', saveCurrentToFrame);
+loadFrameBtn.addEventListener('click', loadSelectedFrame);
+playSlideshowBtn.addEventListener('click', () => { playbackOn = !playbackOn; playbackStart = 0; });
 saveProjectBtn.addEventListener('click', saveProject);
 loadProjectBtn.addEventListener('click', () => loadProjectInput.click());
 loadProjectInput.addEventListener('change', async (event) => {
@@ -563,6 +571,9 @@ const animatePlayback = (time) => {
         }
       }
     }
+  }
+  if (playbackOn && frameHasContent(frames[activeFrame])) {
+    // render only content frames in the canvas area; no-op here, applyFrame handles it
   }
   playbackFrameId = requestAnimationFrame(animatePlayback);
 };
